@@ -1,9 +1,9 @@
-*This is for everyone. Modder that used PBR materials for glTF models, should inform their users to watch this tutorial.*
+*This is for everyone. Modder that used PBR materials and Normal map for glTF models, should inform their users to watch this tutorial.*
 
-## Download and Install Optifine
+## Download and Install OptiFine
 https://optifine.net/downloads
 
-Double click downloaded Optifine .jar file to extract Optifine Mod into `mods` folder.
+Double click downloaded OptiFine .jar file to extract OptiFine Mod into `mods` folder.
 
 ![optifine extract](https://user-images.githubusercontent.com/39574697/157254300-3703f568-d599-43a3-a5cf-fd888c810141.png)
 
@@ -47,9 +47,8 @@ entity.10100=minecraft:painting
 
 What this patch done is preventing normal mapped model in the Item Frame have weird lighting result after Minecraft version 1.12.2.
 ### ~~Patch materialGbuffers.glsl~~
-*__Update 2022/5/4:__ With the recent release of MCglTF which fix the compatibility issue Parallax Occlusion Mapping, you don't necessary need to apply this patch anymore.*
-
-*This patch is based on **BSL v8.1.02.1**, future version of BSL Shaders may fix this issue.*
+<details>
+<summary>This issue had been fix since BSL v8.2. You don't need to apply this patch anymore.</summary>
 
 In this section, you need to use the Zip Archiver you familiar to fix `materialGbuffers.glsl`.
 
@@ -104,6 +103,7 @@ normalMap = vec3(texture2D(normals, texCoord).xy, 0.0) * 2.0 - 1.0;
 ```
 ***
 What this patch done is preventing Normal Map and Specular Map got shifted and stretched even when `Parallax Occlusion Mapping` is **turn off**.
+</details>
 
 ### Shader Setting
 In Minecraft `Options`/`Video Settings`/`Shaders`, select the BSL shader pack and then click `Shader Options`.
@@ -165,7 +165,7 @@ Optionally in `Shader Options`/`Advanced Materials`, if you don't like Normal Ma
 Now it is done. Enjoy the 3D models which provided by your Mod author that looked like it was coming from 3A Game.
 
 ## Complementary Shaders
-https://www.curseforge.com/minecraft/customization/complementary-shaders
+https://www.complementary.dev/shaders-v4/
 
 ![Preview](https://user-images.githubusercontent.com/39574697/166855706-d6f4d132-2633-4050-98c4-f646af087de7.png)
 ### Shader Setting
